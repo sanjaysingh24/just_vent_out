@@ -57,19 +57,20 @@ export default function Hero() {
         <div className="hero-bg-blob blob-2" />
         <div className="hero-bg-blob blob-3" />
         <div className="hero-inner">
-          <span className="hero-eyebrow">A space for honest expression</span>
+          <span className="hero-eyebrow"> A safe space for every emotion</span>
           <h1 className="hero-title">
             Say what you've
             <br />
             been <em className="hero-oval">holding in</em>
           </h1>
-          <p className="hero-sub">
-            Just Vent Out is where raw feelings become real words. No performance, no filter —
-            just you and the page, finally meeting.
+          <p className="hero-sub ">
+            {/* Just Vent Out is where raw feelings become real words. No performance, no filter —
+            just you and the page, finally meeting. */}
+            Write it. Leave it here. Breathe a little easier
           </p>
           <div className="hero-actions">
             <a href="#posts" className="btn-primary">Read & Relate</a>
-            <a href="#" className="btn-ghost">Write Your Story</a>
+            <a href="#" className="btn-ghost">Let it out</a>
           </div>
         </div>
 

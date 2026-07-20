@@ -12,7 +12,7 @@ export const Cta =({isVisible})=>{
             Ready to <em>let it out?</em>
           </h2>
           <p className="cta-sub">
-            No audience. No approval needed. Just you, finally honest with the page.
+            {/* No audience. No approval needed. Just you, finally honest with the page. */}
           </p>
           <a href="#" className="btn-primary">Start Writing</a>
         </div>
