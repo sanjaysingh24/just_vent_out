@@ -7,11 +7,14 @@ import { Footer } from "./HomePage/Footer";
 import { Cta } from "./HomePage/Cta";
 import { Guidelines } from "./HomePage/Guidelines";
 import { Post } from "./HomePage/Post";
+import { Search } from "./Searchbar/Searchbar";
+import { VentModal } from "./modal/Ventmodal";
 
 export default function Hero() {
 
   const [scrollY, setScrollY] = useState(0);
   const [visible, setVisible] = useState(new Set());
+   const [isVentOpen, setIsVentOpen] = useState(false);
   const observerRef = useRef(null);
 
   useEffect(() => {
@@ -38,7 +41,11 @@ export default function Hero() {
 
     return () => observerRef.current?.disconnect();
   }, []);
-
+const handleVentSubmit = (vent) => {
+    // vent = { content, language, postAs, name, email }
+    console.log("New vent:", vent);
+    // e.g. dispatch(createPost(vent)) or fetch("/api/posts", { method: "POST", body: JSON.stringify(vent) })
+  };
   const isVisible = (id) => visible.has(id);
 
    const posts = useSelector((state) => state.global.posts);
@@ -52,6 +59,7 @@ export default function Hero() {
       <Header></Header>
 
       {/* HERO */}
+       
       <section className="hero">
         <div className="hero-bg-blob blob-1" />
         <div className="hero-bg-blob blob-2" />
@@ -63,6 +71,7 @@ export default function Hero() {
             <br />
             been <em className="hero-oval">holding in</em>
           </h1>
+           
           <p className="hero-sub ">
             {/* Just Vent Out is where raw feelings become real words. No performance, no filter —
             just you and the page, finally meeting. */}
@@ -70,7 +79,14 @@ export default function Hero() {
           </p>
           <div className="hero-actions">
             <a href="#posts" className="btn-primary">Read & Relate</a>
-            <a href="#" className="btn-ghost">Let it out</a>
+            {/* <a href="#" className="btn-ghost">Let it out</a> */}
+            <button
+              type="button"
+              className="btn-ghost"
+              onClick={() => setIsVentOpen(true)}
+            >
+              Let it out
+            </button>
           </div>
         </div>
 
@@ -85,6 +101,7 @@ export default function Hero() {
       </div>
 
       {/* POSTS */}
+      <Search></Search>
 
       <Post isVisible={isVisible} posts={posts}></Post>
       {/* ABOUT */}
@@ -137,6 +154,11 @@ export default function Hero() {
       <Cta isVisible={isVisible}></Cta>
       {/* FOOTER */}
       <Footer></Footer>
+      <VentModal
+        isOpen={isVentOpen}
+        onClose={() => setIsVentOpen(false)}
+        onSubmit={handleVentSubmit}
+      />
     </>
   );
 }
