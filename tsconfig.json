@@ -30,7 +30,7 @@
     "**/*.mts",
     "**/*.ts",
     "**/*.tsx"
-, "app/components/Main.jsx"  ],
+, "app/components/Main.jsx","app/components/"  ],
   "exclude": [
     "node_modules"
   ]

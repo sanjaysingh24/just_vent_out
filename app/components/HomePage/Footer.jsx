@@ -1,3 +1,4 @@
+import Link from "next/link"
 import Image from "next/image"
 export const Footer=()=>{
     return(
@@ -12,18 +13,18 @@ export const Footer=()=>{
             <div className="footer-col">
               <h4>Explore</h4>
               <ul>
-                <li><a href="#">Read Stories</a></li>
-                <li><a href="#">Write</a></li>
-                <li><a href="#">Topics</a></li>
-                <li><a href="#">India</a></li>
+                <li><Link href="#">Read Stories</Link></li>
+                <li><Link href="#">Write</Link></li>
+                <li><Link href="#">Topics</Link></li>
+                {/* <li><Link href="#">India</Link></li> */}
               </ul>
             </div>
             <div className="footer-col">
               <h4>Community</h4>
               <ul>
-                <li><a href="#about">About</a></li>
-                <li><a href="#guidelines">Guidelines</a></li>
-                <li><a href="#">Blog</a></li>
+                <li><Link href="/about">About</Link></li>
+                <li><Link href="/guidelines">Guidelines</Link></li>
+                <li><Link href="#">Blog</Link></li>
               </ul>
             </div>
             <div className="footer-col">
