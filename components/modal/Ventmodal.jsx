@@ -111,7 +111,7 @@ export function VentModal({ isOpen, onClose, onSubmit }) {
       role="presentation"
     >
       <div
-        className={styles.modal}
+        className={` ${styles.modal} modal`}
         role="dialog"
         aria-modal="true"
         aria-labelledby="vent-modal-title"
