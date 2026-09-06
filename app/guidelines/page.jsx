@@ -1,6 +1,7 @@
-import GuidelinesPage from "../components/Guidelines/Guidelines";
 
 
+
+import GuidelinesPage from "../../components/Guidelines/Guidelines";
 
 
 export default function Page() {
