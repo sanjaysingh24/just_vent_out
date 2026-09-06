@@ -2,6 +2,9 @@
 
 import { useState, useEffect, useRef } from "react";
 import styles from "./VentModal.module.css";
+import { useForm } from "react-hook-form";
+import { yupResolver } from "@hookform/resolvers/yup";
+import { postSchema } from "../../utils/validations/postvalidation";
 
 const COPY = {
   en: {
@@ -13,7 +16,7 @@ const COPY = {
     withName: "With your name",
     namePlaceholder: "Your name",
     emailPlaceholder: "Your email",
-    titlePlaceholder:"Title",
+    titlePlaceholder: "Title",
     cancel: "Cancel",
     submit: "Post it",
     charLabel: "characters",
@@ -27,7 +30,7 @@ const COPY = {
     withName: "अपने नाम से",
     namePlaceholder: "आपका नाम",
     emailPlaceholder: "आपका ईमेल",
-    titlePlaceholder:"शीर्षक",
+    titlePlaceholder: "शीर्षक",
     cancel: "रद्द करें",
     submit: "पोस्ट करें",
     charLabel: "अक्षर",
@@ -35,20 +38,29 @@ const COPY = {
 };
 
 export function VentModal({ isOpen, onClose, onSubmit }) {
-  const [formdata,setFormdata] = useState({
-    language: "en",
-    content: "",
-    postAs: "anonymous",
-    name: "",
-    email: "",
-    title:"",
+
+  const { register, handleSubmit, watch, setValue, reset,setFocus, formState: { errors }, } = useForm({
+    resolver: yupResolver(postSchema)
+    ,
+    defaultValues: {
+      title: "",
+      content: "",
+      language: "en",
+      postAs: "anonymous",
+      name: "",
+      email: "",
+    },
   })
 
-  const [error, setError] = useState("");
+
+
+
 
   
-  const textareaRef = useRef(null);
-  const t = COPY[formdata.language];
+  const language = watch("language");
+  const postAs = watch("postAs");
+
+  const t = COPY[language];
 
   useEffect(() => {
     if (!isOpen) return;
@@ -59,29 +71,23 @@ export function VentModal({ isOpen, onClose, onSubmit }) {
     document.addEventListener("keydown", handleKey);
     document.body.style.overflow = "hidden";
 
-    const focusTimer = setTimeout(() => textareaRef.current?.focus(), 50);
+      const focusTimer = setTimeout(() => {
+    setFocus("title");
+  }, 50);
 
     return () => {
       document.removeEventListener("keydown", handleKey);
       document.body.style.overflow = "";
       clearTimeout(focusTimer);
     };
-  }, [isOpen, onClose]);
+  }, [isOpen, onClose,setFocus]);
 
   if (!isOpen) return null;
 
-  const resetAndClose = () => {
-   setFormdata({
-    language: "en",
-    content: "",
-    postAs: "anonymous",
-    name: "",
-    email: "",
-    title:"",
 
-   })
-    setError("");
- 
+
+  const resetAndClose = () => {
+    reset();
     onClose?.();
   };
 
@@ -91,34 +97,17 @@ export function VentModal({ isOpen, onClose, onSubmit }) {
 
   const isValidEmail = (value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 
-  const handleSubmit = () => {
-    if (!formdata.content.trim()) {
-      setError(formdata.language === "hi" ? "कृपया कुछ लिखें।" : "Please write something first.");
-      return;
-    }
+  const formSubmit = (data) => {
+    console.log("Form submitted:", data);
+    // onSubmit?.({
+    //   content: formdata.content.trim(),
+    //   language: formdata.language,
+    //   postAs: formdata.postAs,
+    //   name: formdata.postAs === "name" ? formdata.name.trim() : null,
+    //   email: formdata.postAs === "name" ? formdata.email.trim() : null,
+    // });
 
-    if (formdata.postAs === "name") {
-      if (!formdata.name.trim()) {
-        setError(formdata.language === "hi" ? "कृपया अपना नाम दर्ज करें।" : "Please enter your name.");
-        return;
-      }
-      if (!isValidEmail(formdata.email)) {
-        setError(formdata.language === "hi" ? "कृपया एक मान्य ईमेल दर्ज करें।" : "Please enter a valid email.");
-        return;
-      }
-    }
-
-    setError("");
-
-    onSubmit?.({
-      content: formdata.content.trim(),
-      language: formdata.language,
-      postAs: formdata.postAs,
-      name: formdata.postAs === "name" ? formdata.name.trim() : null,
-      email: formdata.postAs === "name" ? formdata.email.trim() : null,
-    });
-
-    resetAndClose();
+    reset();
   };
 
   return (
@@ -158,101 +147,128 @@ export function VentModal({ isOpen, onClose, onSubmit }) {
           <button
             type="button"
             role="tab"
-            aria-selected={formdata.language === "en"}
-            className={`${styles.langBtn} ${formdata.language === "en" ? styles.langBtnActive : ""}`}
-            onClick={() => setFormdata({...formdata, language: "en"})}
+            aria-selected={language === "en"}
+            className={`${styles.langBtn} ${language === "en" ? styles.langBtnActive : ""}`}
+            onClick={() => setValue("language", "en")}
           >
             English
           </button>
           <button
             type="button"
             role="tab"
-            aria-selected={formdata.language === "hi"}
-            className={`${styles.langBtn} ${formdata.language === "hi" ? styles.langBtnActive : ""}`}
-            onClick={() => setFormdata({...formdata, language: "hi"})}
+            aria-selected={language === "hi"}
+            className={`${styles.langBtn} ${language === "hi" ? styles.langBtnActive : ""}`}
+            onClick={() => setValue("language", "hi")}
           >
             हिंदी
           </button>
         </div>
- <div className={`${styles.titleFields }`}>
-              <input
-               ref={textareaRef}
-                type="text"
-                className={`${styles.input} w-full`}
-                placeholder={t.titlePlaceholder}
-                value={formdata.name}
-                onChange={(e) => setFormdata({...formdata, name: e.target.value})}
-              />
-            
-            </div>
-        {/* Textarea */}
-        <textarea
-         
-          className={styles.textarea}
-          value={formdata.content}
-          onChange={(e) => setFormdata({...formdata, content: e.target.value})}
-          placeholder={t.placeholder}
-          rows={7}
-          maxLength={3000}
-        />
-        <div className={styles.charCount}>
-          {formdata.content.length} / 3000 {t.charLabel}
-        </div>
+        <form onSubmit={handleSubmit(formSubmit)}>
 
-        {/* Post as */}
-        <div className={styles.identitySection}>
-          <p className={styles.identityLabel}>{t.postAsLabel}</p>
-          <div className={styles.identityOptions}>
-            <button
-              type="button"
-              className={`${styles.identityCard} ${formdata.postAs === "anonymous" ? styles.identityCardActive : ""}`}
-              onClick={()=>setFormdata({...formdata,postAs:"anonymous"})}
-            >
-              <span className={styles.identityDot} aria-hidden="true" />
-              {t.anonymous}
-            </button>
-            <button
-              type="button"
-              className={`${styles.identityCard} ${formdata.postAs === "name" ? styles.identityCardActive : ""}`}
-              onClick={() => setFormdata({...formdata, postAs: "name"})}
-            >
-              <span className={styles.identityDot} aria-hidden="true" />
-              {t.withName}
-            </button>
+          <div className={`${styles.titleFields}`}>
+            <input
+            
+              type="text"
+              className={`${styles.input} w-full`}
+              placeholder={t.titlePlaceholder}
+              {...register("title")}
+
+            />
+            {errors.title && (
+              <p className={styles.errorText}>
+                {errors.title.message}
+              </p>)}
+          </div>
+          {/* Textarea */}
+          <textarea
+
+            className={styles.textarea}
+
+
+
+
+            placeholder={t.placeholder}
+            rows={7}
+            maxLength={3000}
+            {...register("content")}
+          />
+          <div className={styles.charCount}>
+            {watch("content")?.length || 0} / 3000 {t.charLabel}
+          </div>
+          {errors.content && (
+            <p className={styles.errorText}>
+              {errors.content.message}
+            </p>
+          )}
+
+
+          {/* Post as */}
+          <div className={styles.identitySection}>
+            <p className={styles.identityLabel}>{t.postAsLabel}</p>
+            <div className={styles.identityOptions}>
+              <button
+                type="button"
+                className={`${styles.identityCard} ${postAs === "anonymous" ? styles.identityCardActive : ""}`}
+                onClick={() => setValue("postAs", "anonymous")}
+              >
+                <span className={styles.identityDot} aria-hidden="true" />
+                {t.anonymous}
+              </button>
+              <button
+                type="button"
+                className={`${styles.identityCard} ${postAs === "name" ? styles.identityCardActive : ""}`}
+                onClick={() => setValue("postAs", "name")}
+              >
+                <span className={styles.identityDot} aria-hidden="true" />
+                {t.withName}
+              </button>
+            </div>
+
+            {postAs === "name" && (
+              <div className={styles.identityFields}>
+                <input
+                  type="text"
+                  className={styles.input}
+                  placeholder={t.namePlaceholder}
+
+                  {...register("name")}
+                />
+                {errors.name && (
+                  <p className={styles.errorText}>
+                    {errors.name.message}
+                  </p>
+                )}
+
+                <input
+                  type="email"
+                  className={styles.input}
+                  placeholder={t.emailPlaceholder}
+
+                  {...register("email")}
+                />
+                {errors.email && (
+                  <p className={styles.errorText}>
+                    {errors.email.message}
+                  </p>
+                )}
+              </div>
+            )}
           </div>
 
-          {formdata.postAs === "name" && (
-            <div className={styles.identityFields}>
-              <input
-                type="text"
-                className={styles.input}
-                placeholder={t.namePlaceholder}
-                value={formdata.name}
-                onChange={(e)=>setFormdata({...formdata,name:e.target.value})}
-              />
-              <input
-                type="email"
-                className={styles.input}
-                placeholder={t.emailPlaceholder}
 
-                value={formdata.email}
-                onChange={(e) => setFormdata({...formdata, email: e.target.value})}
-              />
-            </div>
-          )}
-        </div>
 
-        {error && <p className={styles.errorText}>{error}</p>}
 
-        {/* Actions */}
-        <div className={styles.actions}>
-          <button type="button" className={styles.cancelBtn} onClick={resetAndClose}>
-            {t.cancel}
-          </button>
-          <button type="button" className={styles.submitBtn} onClick={handleSubmit}>
-            {t.submit}
-          </button>
-        </div>
+          {/* Actions */}
+          <div className={styles.actions}>
+            <button type="button" className={styles.cancelBtn} onClick={resetAndClose}>
+              {t.cancel}
+            </button>
+            <button type="submit" className={styles.submitBtn} >
+              {t.submit}
+            </button>
+          </div>
+        </form>
+
       </div>
     </div>
   );
