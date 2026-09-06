@@ -13,6 +13,7 @@ const COPY = {
     withName: "With your name",
     namePlaceholder: "Your name",
     emailPlaceholder: "Your email",
+    titlePlaceholder:"Title",
     cancel: "Cancel",
     submit: "Post it",
     charLabel: "characters",
@@ -26,6 +27,7 @@ const COPY = {
     withName: "अपने नाम से",
     namePlaceholder: "आपका नाम",
     emailPlaceholder: "आपका ईमेल",
+    titlePlaceholder:"शीर्षक",
     cancel: "रद्द करें",
     submit: "पोस्ट करें",
     charLabel: "अक्षर",
@@ -33,15 +35,20 @@ const COPY = {
 };
 
 export function VentModal({ isOpen, onClose, onSubmit }) {
-  const [language, setLanguage] = useState("en");
-  const [content, setContent] = useState("");
-  const [postAs, setPostAs] = useState("anonymous");
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
+  const [formdata,setFormdata] = useState({
+    language: "en",
+    content: "",
+    postAs: "anonymous",
+    name: "",
+    email: "",
+    title:"",
+  })
+
   const [error, setError] = useState("");
 
+  
   const textareaRef = useRef(null);
-  const t = COPY[language];
+  const t = COPY[formdata.language];
 
   useEffect(() => {
     if (!isOpen) return;
@@ -64,12 +71,17 @@ export function VentModal({ isOpen, onClose, onSubmit }) {
   if (!isOpen) return null;
 
   const resetAndClose = () => {
-    setContent("");
-    setPostAs("anonymous");
-    setName("");
-    setEmail("");
+   setFormdata({
+    language: "en",
+    content: "",
+    postAs: "anonymous",
+    name: "",
+    email: "",
+    title:"",
+
+   })
     setError("");
-    setLanguage("en");
+ 
     onClose?.();
   };
 
@@ -80,18 +92,18 @@ export function VentModal({ isOpen, onClose, onSubmit }) {
   const isValidEmail = (value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 
   const handleSubmit = () => {
-    if (!content.trim()) {
-      setError(language === "hi" ? "कृपया कुछ लिखें।" : "Please write something first.");
+    if (!formdata.content.trim()) {
+      setError(formdata.language === "hi" ? "कृपया कुछ लिखें।" : "Please write something first.");
       return;
     }
 
-    if (postAs === "name") {
-      if (!name.trim()) {
-        setError(language === "hi" ? "कृपया अपना नाम दर्ज करें।" : "Please enter your name.");
+    if (formdata.postAs === "name") {
+      if (!formdata.name.trim()) {
+        setError(formdata.language === "hi" ? "कृपया अपना नाम दर्ज करें।" : "Please enter your name.");
         return;
       }
-      if (!isValidEmail(email)) {
-        setError(language === "hi" ? "कृपया एक मान्य ईमेल दर्ज करें।" : "Please enter a valid email.");
+      if (!isValidEmail(formdata.email)) {
+        setError(formdata.language === "hi" ? "कृपया एक मान्य ईमेल दर्ज करें।" : "Please enter a valid email.");
         return;
       }
     }
@@ -99,11 +111,11 @@ export function VentModal({ isOpen, onClose, onSubmit }) {
     setError("");
 
     onSubmit?.({
-      content: content.trim(),
-      language,
-      postAs,
-      name: postAs === "name" ? name.trim() : null,
-      email: postAs === "name" ? email.trim() : null,
+      content: formdata.content.trim(),
+      language: formdata.language,
+      postAs: formdata.postAs,
+      name: formdata.postAs === "name" ? formdata.name.trim() : null,
+      email: formdata.postAs === "name" ? formdata.email.trim() : null,
     });
 
     resetAndClose();
@@ -146,35 +158,45 @@ export function VentModal({ isOpen, onClose, onSubmit }) {
           <button
             type="button"
             role="tab"
-            aria-selected={language === "en"}
-            className={`${styles.langBtn} ${language === "en" ? styles.langBtnActive : ""}`}
-            onClick={() => setLanguage("en")}
+            aria-selected={formdata.language === "en"}
+            className={`${styles.langBtn} ${formdata.language === "en" ? styles.langBtnActive : ""}`}
+            onClick={() => setFormdata({...formdata, language: "en"})}
           >
             English
           </button>
           <button
             type="button"
             role="tab"
-            aria-selected={language === "hi"}
-            className={`${styles.langBtn} ${language === "hi" ? styles.langBtnActive : ""}`}
-            onClick={() => setLanguage("hi")}
+            aria-selected={formdata.language === "hi"}
+            className={`${styles.langBtn} ${formdata.language === "hi" ? styles.langBtnActive : ""}`}
+            onClick={() => setFormdata({...formdata, language: "hi"})}
           >
             हिंदी
           </button>
         </div>
-
+ <div className={`${styles.titleFields }`}>
+              <input
+               ref={textareaRef}
+                type="text"
+                className={`${styles.input} w-full`}
+                placeholder={t.titlePlaceholder}
+                value={formdata.name}
+                onChange={(e) => setFormdata({...formdata, name: e.target.value})}
+              />
+            
+            </div>
         {/* Textarea */}
         <textarea
-          ref={textareaRef}
+         
           className={styles.textarea}
-          value={content}
-          onChange={(e) => setContent(e.target.value)}
+          value={formdata.content}
+          onChange={(e) => setFormdata({...formdata, content: e.target.value})}
           placeholder={t.placeholder}
           rows={7}
           maxLength={3000}
         />
         <div className={styles.charCount}>
-          {content.length} / 3000 {t.charLabel}
+          {formdata.content.length} / 3000 {t.charLabel}
         </div>
 
         {/* Post as */}
@@ -183,37 +205,38 @@ export function VentModal({ isOpen, onClose, onSubmit }) {
           <div className={styles.identityOptions}>
             <button
               type="button"
-              className={`${styles.identityCard} ${postAs === "anonymous" ? styles.identityCardActive : ""}`}
-              onClick={() => setPostAs("anonymous")}
+              className={`${styles.identityCard} ${formdata.postAs === "anonymous" ? styles.identityCardActive : ""}`}
+              onClick={()=>setFormdata({...formdata,postAs:"anonymous"})}
             >
               <span className={styles.identityDot} aria-hidden="true" />
               {t.anonymous}
             </button>
             <button
               type="button"
-              className={`${styles.identityCard} ${postAs === "name" ? styles.identityCardActive : ""}`}
-              onClick={() => setPostAs("name")}
+              className={`${styles.identityCard} ${formdata.postAs === "name" ? styles.identityCardActive : ""}`}
+              onClick={() => setFormdata({...formdata, postAs: "name"})}
             >
               <span className={styles.identityDot} aria-hidden="true" />
               {t.withName}
             </button>
           </div>
 
-          {postAs === "name" && (
+          {formdata.postAs === "name" && (
             <div className={styles.identityFields}>
               <input
                 type="text"
                 className={styles.input}
                 placeholder={t.namePlaceholder}
-                value={name}
-                onChange={(e) => setName(e.target.value)}
+                value={formdata.name}
+                onChange={(e)=>setFormdata({...formdata,name:e.target.value})}
               />
               <input
                 type="email"
                 className={styles.input}
                 placeholder={t.emailPlaceholder}
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
+
+                value={formdata.email}
+                onChange={(e) => setFormdata({...formdata, email: e.target.value})}
               />
             </div>
           )}
