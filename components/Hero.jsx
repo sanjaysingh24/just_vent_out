@@ -9,6 +9,7 @@ import { Guidelines } from "./HomePage/Guidelines";
 import { Post } from "./HomePage/Post";
 import { Search } from "./Searchbar/Searchbar";
 import { VentModal } from "./modal/Ventmodal";
+import {createPost} from "../services/post"
 
 export default function Hero() {
 
@@ -41,10 +42,12 @@ export default function Hero() {
 
     return () => observerRef.current?.disconnect();
   }, []);
-const handleVentSubmit = (vent) => {
-    // vent = { content, language, postAs, name, email }
-    console.log("New vent:", vent);
-    // e.g. dispatch(createPost(vent)) or fetch("/api/posts", { method: "POST", body: JSON.stringify(vent) })
+const handleVentSubmit = async (vent) => {
+
+    const response = await createPost(vent);
+    setIsVentOpen(false);
+
+   
   };
   const isVisible = (id) => visible.has(id);
 

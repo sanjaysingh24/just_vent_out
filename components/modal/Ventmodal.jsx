@@ -98,14 +98,8 @@ export function VentModal({ isOpen, onClose, onSubmit }) {
   const isValidEmail = (value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 
   const formSubmit = (data) => {
-    console.log("Form submitted:", data);
-    // onSubmit?.({
-    //   content: formdata.content.trim(),
-    //   language: formdata.language,
-    //   postAs: formdata.postAs,
-    //   name: formdata.postAs === "name" ? formdata.name.trim() : null,
-    //   email: formdata.postAs === "name" ? formdata.email.trim() : null,
-    // });
+    
+    onSubmit?.(data);
 
     reset();
   };

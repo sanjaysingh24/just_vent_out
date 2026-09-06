@@ -6,9 +6,21 @@ export const getPosts = async()=>{
 }
 
 export const createPost = async(vent)=>{
-    const {content,language,postAs} = vent;
-    if(postAs==="anonymous"){
-        
-    }
-    console.log('New vent',vent);
+    const {title,content,postAs,email} = vent;
+    const { data, error } = await supabase
+    .from("posts")
+    .insert({
+      title,
+      content,
+      user_id: postAs === "anonymous" ? null : email,
+      is_anonymous: postAs === "anonymous",
+    })
+    .select()
+    .single();
+
+  if (error) {
+    throw error;
+  }
+
+  return data;
 }
