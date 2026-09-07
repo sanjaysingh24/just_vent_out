@@ -1,4 +1,4 @@
-/* ===== Scroll-triggered fade-up (same pattern as Hero) ===== */
+
 .fadeUp {
   opacity: 0;
   transform: translateY(24px);
