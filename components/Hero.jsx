@@ -20,12 +20,22 @@ export default function Hero() {
 
   useEffect(() => {
     const handleScroll = () => setScrollY(window.scrollY);
-    setIsVentOpen(true)
+    
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   
   }, []);
-
+// Open the vent popup once per browser session
+useEffect(() => {
+  try {
+    if (!sessionStorage.getItem("ventModalSeen")) {
+      setIsVentOpen(true);
+      sessionStorage.setItem("ventModalSeen", "true");
+    }
+  } catch (e) {
+    // sessionStorage unavailable (private mode, blocked): skip auto-open
+  }
+}, []);
   useEffect(() => {
     observerRef.current = new IntersectionObserver(
       (entries) => {

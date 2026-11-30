@@ -49,7 +49,7 @@ const handleVentSubmit = async (vent) => {
                   <Image loading="eager" width={100} height={44} src="/main-logo.png" alt="Just Vent Out" />
                 </Link>
                 <ul className="nav-links">
-                  <li><Link href="#posts">Read</Link></li>
+                  <li><Link href="/">Read</Link></li>
                   <li><Link href ="/about">About</Link></li>
                   <li><Link href="/guidelines">Guidelines</Link></li>
                   {/* <li>< Link href="#">India</Link></li> */}
