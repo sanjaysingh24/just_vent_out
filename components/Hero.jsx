@@ -82,7 +82,7 @@ const handleVentSubmit = async (vent) => {
           </p>
           <div className="hero-actions">
             <a href="#posts" className="btn-primary">Read & Relate</a>
-            {/* <a href="#" className="btn-ghost">Let it out</a> */}
+           
             <button
               type="button"
               className="btn-ghost"

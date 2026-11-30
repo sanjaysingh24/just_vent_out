@@ -2,9 +2,12 @@
 import { useState,useRef,useEffect } from "react"
 import Image from "next/image"
 import Link from "next/link"
+import { VentModal } from "../modal/Ventmodal"
+import { createPost } from "../../services/post"
 export const Header=()=>{
     const [scrollY, setScrollY] = useState(0);
   const [visible, setVisible] = useState(new Set());
+  const [isVentOpen, setIsVentOpen] = useState(false);
   const observerRef = useRef(null);
 
   useEffect(() => {
@@ -31,7 +34,13 @@ export const Header=()=>{
 
     return () => observerRef.current?.disconnect();
   }, []);
+const handleVentSubmit = async (vent) => {
 
+    const response = await createPost(vent);
+    setIsVentOpen(false);
+
+   
+  };
   
     return(
         <>
@@ -45,10 +54,15 @@ export const Header=()=>{
                   <li><Link href="/guidelines">Guidelines</Link></li>
                   {/* <li>< Link href="#">India</Link></li> */}
                 </ul>
-                <a href="#" className="nav-cta">Start Venting</a>
+                
+                <button href="#" className="nav-cta cursor-pointer" onClick={() => setIsVentOpen(true)} >Start Venting</button>
               </nav>
         
-        
+         <VentModal
+        isOpen={isVentOpen}
+        onClose={() => setIsVentOpen(false)}
+        onSubmit={handleVentSubmit}
+      />
         </>
     )
 }
