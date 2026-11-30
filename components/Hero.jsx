@@ -20,8 +20,10 @@ export default function Hero() {
 
   useEffect(() => {
     const handleScroll = () => setScrollY(window.scrollY);
+    setIsVentOpen(true)
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
+  
   }, []);
 
   useEffect(() => {

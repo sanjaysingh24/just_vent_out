@@ -1,11 +1,11 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef,useCallback } from "react";
 import styles from "./VentModal.module.css";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { postSchema } from "../../utils/validations/postvalidation";
-
+const CLOSE_DURATION = 400;
 const COPY = {
   en: {
     title: "Let it out",
@@ -52,11 +52,20 @@ export function VentModal({ isOpen, onClose, onSubmit }) {
     },
   })
 
+  // ADDED: closing state + delayed close (must be after useForm because it uses reset)
+  const [isClosing, setIsClosing] = useState(false);
+  const closeTimer = useRef(null);
+  const requestClose = useCallback(() => {
+    if (closeTimer.current) return; // ignore repeat clicks while closing
+    setIsClosing(true);
+    closeTimer.current = setTimeout(() => {
+      reset();
+      onClose?.();
+      setIsClosing(false);
+      closeTimer.current = null;
+    }, CLOSE_DURATION);
+  }, [reset, onClose]);
 
-
-
-
-  
   const language = watch("language");
   const postAs = watch("postAs");
 
@@ -66,7 +75,7 @@ export function VentModal({ isOpen, onClose, onSubmit }) {
     if (!isOpen) return;
 
     const handleKey = (e) => {
-      if (e.key === "Escape") onClose?.();
+      if (e.key === "Escape") requestClose(); // CHANGED: was onClose?.()
     };
     document.addEventListener("keydown", handleKey);
     document.body.style.overflow = "hidden";
@@ -80,16 +89,18 @@ export function VentModal({ isOpen, onClose, onSubmit }) {
       document.body.style.overflow = "";
       clearTimeout(focusTimer);
     };
-  }, [isOpen, onClose,setFocus]);
+  }, [isOpen, requestClose, setFocus]); // CHANGED: onClose -> requestClose
+
+  // ADDED: clear the close timer on unmount
+  useEffect(() => {
+    return () => clearTimeout(closeTimer.current);
+  }, []);
 
   if (!isOpen) return null;
 
 
 
-  const resetAndClose = () => {
-    reset();
-    onClose?.();
-  };
+  const resetAndClose = () => requestClose(); // CHANGED: now plays the closing animation
 
   const handleOverlayClick = (e) => {
     if (e.target === e.currentTarget) resetAndClose();
@@ -106,12 +117,12 @@ export function VentModal({ isOpen, onClose, onSubmit }) {
 
   return (
     <div
-      className={styles.overlay}
+      className={`${styles.overlay} ${isClosing ? styles.overlayClosing : ""}`}
       onClick={handleOverlayClick}
       role="presentation"
     >
       <div
-        className={` ${styles.modal} modal`}
+        className={` ${styles.modal} modal ${isClosing ? styles.modalClosing : ""}`}
         role="dialog"
         aria-modal="true"
         aria-labelledby="vent-modal-title"
