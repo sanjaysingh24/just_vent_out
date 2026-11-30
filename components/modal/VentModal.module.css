@@ -369,6 +369,7 @@ margin-bottom:12px;
     transform: scale(0);
   }
 }
+
 @media (prefers-reduced-motion: reduce) {
   .overlay,
   .modal,
