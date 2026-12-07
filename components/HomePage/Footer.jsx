@@ -13,9 +13,9 @@ export const Footer=()=>{
             <div className="footer-col">
               <h4>Explore</h4>
               <ul>
-                <li><Link href="#">Read Stories</Link></li>
-                <li><Link href="#">Write</Link></li>
-                <li><Link href="#">Topics</Link></li>
+                <li><Link href="/read">Read Stories</Link></li>
+                {/* <li><Link href="#">Write</Link></li> */}
+             
                 {/* <li><Link href="#">India</Link></li> */}
               </ul>
             </div>
@@ -24,7 +24,7 @@ export const Footer=()=>{
               <ul>
                 <li><Link href="/about">About</Link></li>
                 <li><Link href="/guidelines">Guidelines</Link></li>
-                <li><Link href="#">Blog</Link></li>
+                {/* <li><Link href="#">Blog</Link></li> */}
               </ul>
             </div>
             <div className="footer-col">
@@ -32,7 +32,7 @@ export const Footer=()=>{
               <ul>
                 <li><a href="#">Instagram</a></li>
                 <li><a href="#">Twitter</a></li>
-                <li><a href="#">Contact</a></li>
+                {/* <li><a href="#">Contact</a></li> */}
               </ul>
             </div>
           </div>
