@@ -9,10 +9,10 @@ export default function Main() {
   
   return (
     <>
-    <Provider store={store}>
+  
      <Hero></Hero>
 
-    </Provider>
+  
     </>
   );
 }

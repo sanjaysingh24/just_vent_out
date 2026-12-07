@@ -1,6 +1,7 @@
 
 import "./globals.css";
 import SmoothScroll from "../components/smoothScroll/Smoothscroll"
+import Reactprovider from "../components/Provider/Reactprovider";
 
 export const metadata = {
    title: "Just Vent Out — Feelings, Finally Written",
@@ -23,7 +24,14 @@ export default function RootLayout({ children }) {
       lang="en"
      
     ><SmoothScroll></SmoothScroll>
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+     <Reactprovider >
+        {children}
+
+     </Reactprovider>
+
+      
+        </body>
     </html>
   );
 }

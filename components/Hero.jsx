@@ -10,6 +10,7 @@ import { Post } from "./HomePage/Post";
 import { Search } from "./Searchbar/Searchbar";
 import { VentModal } from "./modal/Ventmodal";
 import {createPost} from "../services/post"
+import Link from "next/link";
 
 export default function Hero() {
 
@@ -93,8 +94,9 @@ const handleVentSubmit = async (vent) => {
             Write it. Leave it here. Breathe a little easier
           </p>
           <div className="hero-actions">
-            <a href="#posts" className="btn-primary">Read & Relate</a>
-           
+            <Link href="/read" className="btn-primary">
+              Read & Relate
+            </Link>
             <button
               type="button"
               className="btn-ghost"
@@ -108,17 +110,10 @@ const handleVentSubmit = async (vent) => {
       </section>
 
       {/* QUOTE BAND */}
-      <div className="quote-band">
-        <p className="quote-text">
-          "The colors like poets write down it — lower our heads, and looking forward to the future."
-        </p>
-        <span className="quote-attr">— Just Vent Out</span>
-      </div>
+      
 
       {/* POSTS */}
-      <Search></Search>
-
-      <Post isVisible={isVisible} posts={posts}></Post>
+    
       {/* ABOUT */}
       <section className="about-strip" id="about">
         <div
@@ -166,7 +161,28 @@ const handleVentSubmit = async (vent) => {
 
       {/* CTA */}
 
-      <Cta isVisible={isVisible}></Cta>
+      <section className="cta-section">
+        <div
+          id="cta-block"
+          data-animate
+          className={`fade-up${isVisible("cta-block") ? " in-view" : ""}`}
+        >
+          <h2 className="cta-title">
+            Ready to <em>let it out?</em>
+          </h2>
+          <p className="cta-sub">
+            {/* No audience. No approval needed. Just you, finally honest with the page. */}
+          </p>
+            <button
+              type="button"
+              className="nav-cta cursor-pointer"
+              onClick={() => setIsVentOpen(true)}
+            >
+            Start Writing
+            </button>
+    
+        </div>
+      </section>
       {/* FOOTER */}
       <Footer></Footer>
       <VentModal
