@@ -11,10 +11,15 @@ export const getUser = async()=>{
 export const addUser = async (email, username) => {
   const { data, error } = await supabase
     .from("users")
-    .insert({
-      email,
-      name: username
-    })
+    .upsert(
+      {
+        email,
+        name: username,
+      },
+      {
+        onConflict: "email",
+      }
+    )
     .select()
     .single();
 

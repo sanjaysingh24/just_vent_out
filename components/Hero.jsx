@@ -15,7 +15,7 @@ import {addUser} from "../services/users"
 import Link from "next/link";
 
 export default function Hero() {
-const[isLoading,seIsLoading]=useState(false)
+const[isLoading,setIsLoading]=useState(false)
   const [scrollY, setScrollY] = useState(0);
   const [visible, setVisible] = useState(new Set());
    const [isVentOpen, setIsVentOpen] = useState(false);
@@ -58,35 +58,32 @@ useEffect(() => {
     return () => observerRef.current?.disconnect();
   }, []);
 const handleVentSubmit = async (vent) => {
-   console.log(vent);
- 
-  seIsLoading(true) 
-  try{
-    
-    if(vent.postAs==="anonymous"){
-      const response = await createPost(vent);
- 
-  
-    }
-  if(vent.postAs==="name"){
-    //first create the user then create the post
-    const user = await addUser(vent.email, vent.name);
-    console.log(user);
-    const response = await createPost({ ...vent, user_id: user.id });
-  }
-   setIsVentOpen(false);
- toast.success("Your post has been published successfully!");
+  setIsLoading(true);
 
-  }catch(error){
+  try {
+    if (vent.postAs === "anonymous") {
+      await createPost(vent);
+    } else if (vent.postAs === "name") {
+      // Get existing user or create a new one
+      const user = await addUser(vent.email, vent.name);
+
+      // Create post with user's UUID
+      await createPost({
+        ...vent,
+        user_id: user.id,
+      });
+    }
+
+    setIsVentOpen(false);
+    toast.success("Your post has been published successfully!");
+
+  } catch (error) {
     console.error(error);
     toast.error("Something went wrong while creating your post.");
-  }finally{
-    seIsLoading(false)
+  } finally {
+    setIsLoading(false);
   }
-
-    
-   
-  };
+};
   const isVisible = (id) => visible.has(id);
 
    const posts = useSelector((state) => state.global.posts);

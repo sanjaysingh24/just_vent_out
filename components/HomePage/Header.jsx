@@ -8,6 +8,7 @@ import { VentModal } from "../modal/Ventmodal";
 import { createPost } from "../../services/post";
 import { toast } from "sonner";
 import styles from "./Header.module.css";
+import { addUser } from "../../services/users";
 
 export const Header = () => {
   const [scrollY, setScrollY] = useState(0);
@@ -65,29 +66,33 @@ export const Header = () => {
   };
 
   // Create post
-  const handleVentSubmit = async (vent) => {
-    try {
-      setIsLoading(true);
+const handleVentSubmit = async (vent) => {
+  setIsLoading(true);
 
-      const response = await createPost(vent);
+  try {
+    if (vent.postAs === "anonymous") {
+      await createPost(vent);
+    } else if (vent.postAs === "name") {
+      // Get existing user or create a new one
+      const user = await addUser(vent.email, vent.name);
 
-      toast.success("Your post has been published successfully!");
-
-      setIsVentOpen(false);
-
-      return response;
-    } catch (error) {
-      console.error("Post creation failed:", error);
-
-      toast.error(
-        error.message || "Something went wrong while creating your post."
-      );
-
-      throw error;
-    } finally {
-      setIsLoading(false);
+      // Create post with user's UUID
+      await createPost({
+        ...vent,
+        user_id: user.id,
+      });
     }
-  };
+
+    setIsVentOpen(false);
+    toast.success("Your post has been published successfully!");
+
+  } catch (error) {
+    console.error(error);
+    toast.error("Something went wrong while creating your post.");
+  } finally {
+    setIsLoading(false);
+  }
+};
 
   const navLinks = [
     { label: "Home", href: "/" },
