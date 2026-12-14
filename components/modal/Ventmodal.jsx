@@ -37,7 +37,7 @@ const COPY = {
   },
 };
 
-export function VentModal({ isOpen, onClose, onSubmit }) {
+export function VentModal({ isOpen, onClose, onSubmit,isLoading }) {
 
   const { register, handleSubmit, watch, setValue, reset,setFocus, formState: { errors }, } = useForm({
     resolver: yupResolver(postSchema)
@@ -268,9 +268,20 @@ export function VentModal({ isOpen, onClose, onSubmit }) {
             <button type="button" className={styles.cancelBtn} onClick={resetAndClose}>
               {t.cancel}
             </button>
-            <button type="submit" className={styles.submitBtn} >
-              {t.submit}
-            </button>
+          <button
+  type="submit"
+  className={styles.submitBtn}
+  disabled={isLoading}
+>
+  {isLoading ? (
+    <>
+      <span className={styles.spinner}></span>
+      Publishing...
+    </>
+  ) : (
+    t.submit
+  )}
+</button>
           </div>
         </form>
 

@@ -6,6 +6,7 @@ import { Header } from "../../components/HomePage/Header";
 import { Footer } from "../../components/HomePage/Footer";
 import { Guidelines } from "../../components/HomePage/Guidelines";
 import { Post } from "../../components/HomePage/Post";
+import { getPosts } from "../../services/post";
 
 
 
@@ -17,11 +18,15 @@ export default function Hero() {
   const [scrollY, setScrollY] = useState(0);
   const [visible, setVisible] = useState(new Set());
    const [isVentOpen, setIsVentOpen] = useState(false);
+   const [posts, setPosts] = useState([]);
+const [isLoading, setIsLoading] = useState(true);
+const [error, setError] = useState(null);
   const observerRef = useRef(null);
+
 
   useEffect(() => {
     const handleScroll = () => setScrollY(window.scrollY);
-    
+  
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   
@@ -58,8 +63,27 @@ useEffect(() => {
 
   const isVisible = (id) => visible.has(id);
 
-   const posts = useSelector((state) => state.global.posts);
+  //  const posts = useSelector((state) => state.global.posts);
   const guidelines = useSelector((state) => state.global.guidelines);
+useEffect(() => {
+  const retrievePosts = async () => {
+    try {
+      setIsLoading(true);
+      setError(null);
+
+      const data = await getPosts();
+
+      setPosts(data || []);
+    } catch (error) {
+      console.error("Failed to retrieve posts:", error);
+      setError(error);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  retrievePosts();
+}, []);
 
   return (
     <>

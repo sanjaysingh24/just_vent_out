@@ -5,15 +5,17 @@ import { useSelector } from "react-redux";
 import { Header } from "./HomePage/Header";
 import { Footer } from "./HomePage/Footer";
 import { Cta } from "./HomePage/Cta";
+import {toast} from "sonner"
 import { Guidelines } from "./HomePage/Guidelines";
 import { Post } from "./HomePage/Post";
 import { Search } from "./Searchbar/Searchbar";
 import { VentModal } from "./modal/Ventmodal";
 import {createPost} from "../services/post"
+import {addUser} from "../services/users"
 import Link from "next/link";
 
 export default function Hero() {
-
+const[isLoading,seIsLoading]=useState(false)
   const [scrollY, setScrollY] = useState(0);
   const [visible, setVisible] = useState(new Set());
    const [isVentOpen, setIsVentOpen] = useState(false);
@@ -56,10 +58,33 @@ useEffect(() => {
     return () => observerRef.current?.disconnect();
   }, []);
 const handleVentSubmit = async (vent) => {
+   console.log(vent);
+ 
+  seIsLoading(true) 
+  try{
+    
+    if(vent.postAs==="anonymous"){
+      const response = await createPost(vent);
+ 
+  
+    }
+  if(vent.postAs==="name"){
+    //first create the user then create the post
+    const user = await addUser(vent.email, vent.name);
+    console.log(user);
+    const response = await createPost({ ...vent, user_id: user.id });
+  }
+   setIsVentOpen(false);
+ toast.success("Your post has been published successfully!");
 
-    const response = await createPost(vent);
-    setIsVentOpen(false);
+  }catch(error){
+    console.error(error);
+    toast.error("Something went wrong while creating your post.");
+  }finally{
+    seIsLoading(false)
+  }
 
+    
    
   };
   const isVisible = (id) => visible.has(id);
@@ -186,6 +211,7 @@ const handleVentSubmit = async (vent) => {
       {/* FOOTER */}
       <Footer></Footer>
       <VentModal
+      isLoading={isLoading}
         isOpen={isVentOpen}
         onClose={() => setIsVentOpen(false)}
         onSubmit={handleVentSubmit}

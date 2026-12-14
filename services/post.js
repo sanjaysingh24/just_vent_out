@@ -2,17 +2,17 @@ import {supabase} from '../config/supabase'
 
 export const getPosts = async()=>{
     const {data,error} = await supabase.from("posts").select("*");
-    console.log(data,error);
+    return data;
 }
 
 export const createPost = async(vent)=>{
-    const {title,content,postAs,email} = vent;
+    const {title,content,postAs,user_id} = vent;
     const { data, error } = await supabase
     .from("posts")
     .insert({
       title,
       content,
-      user_id: postAs === "anonymous" ? null : email,
+      user_id: postAs === "anonymous" ? null : user_id,
       is_anonymous: postAs === "anonymous",
     })
     .select()

@@ -8,7 +8,19 @@ export const getUser = async()=>{
     console.log(data,error);
 }
 
-export const addUser = async(email,username)=>{
-    const {data,error} = await supabase.from("users").insert({email:email,name:username});
-    console.log(data,error);
-}
+export const addUser = async (email, username) => {
+  const { data, error } = await supabase
+    .from("users")
+    .insert({
+      email,
+      name: username
+    })
+    .select()
+    .single();
+
+  if (error) {
+    throw error;
+  }
+
+  return data;
+};

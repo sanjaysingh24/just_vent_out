@@ -2,7 +2,7 @@
 import "./globals.css";
 import SmoothScroll from "../components/smoothScroll/Smoothscroll"
 import Reactprovider from "../components/Provider/Reactprovider";
-
+import { Toaster } from "sonner";
 export const metadata = {
    title: "Just Vent Out — Feelings, Finally Written",
   description: "A warm community space for honest expression. Read stories, write your own, and find people who feel like you do.",
@@ -27,7 +27,7 @@ export default function RootLayout({ children }) {
       <body className="min-h-full flex flex-col">
      <Reactprovider >
         {children}
-
+<Toaster position="top-right" richColors />
      </Reactprovider>
 
       
