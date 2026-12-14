@@ -18,12 +18,20 @@ export default function Hero() {
   const [scrollY, setScrollY] = useState(0);
   const [visible, setVisible] = useState(new Set());
    const [isVentOpen, setIsVentOpen] = useState(false);
+   const [searchQuery, setSearchQuery] = useState("");
    const [posts, setPosts] = useState([]);
 const [isLoading, setIsLoading] = useState(true);
 const [error, setError] = useState(null);
   const observerRef = useRef(null);
 
+const filteredPosts = posts.filter((post) => {
+  const query = searchQuery.toLowerCase().trim();
 
+  return (
+    post.title?.toLowerCase().includes(query) ||
+    post.content?.toLowerCase().includes(query)
+  );
+});
   useEffect(() => {
     const handleScroll = () => setScrollY(window.scrollY);
   
@@ -105,9 +113,9 @@ useEffect(() => {
       </div>
 
       {/* POSTS */}
-      <Search></Search>
+      <Search onSearch={setSearchQuery} />
 
-      <Post isVisible={isVisible} posts={posts}></Post>
+      <Post isVisible={isVisible} posts={filteredPosts}></Post>
       
       <Footer></Footer>
    

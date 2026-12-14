@@ -1,69 +1,193 @@
-"use client"
-import { useState,useRef,useEffect } from "react"
-import Image from "next/image"
-import Link from "next/link"
-import { VentModal } from "../modal/Ventmodal"
-import { createPost } from "../../services/post"
-export const Header=()=>{
-    const [scrollY, setScrollY] = useState(0);
-  const [visible, setVisible] = useState(new Set());
-  const [isVentOpen, setIsVentOpen] = useState(false);
-  const observerRef = useRef(null);
 
+"use client";
+
+import { useState, useEffect } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { VentModal } from "../modal/Ventmodal";
+import { createPost } from "../../services/post";
+import { toast } from "sonner";
+import styles from "./Header.module.css";
+
+export const Header = () => {
+  const [scrollY, setScrollY] = useState(0);
+  const [isVentOpen, setIsVentOpen] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+
+  // Handle navbar scroll effect
   useEffect(() => {
     const handleScroll = () => setScrollY(window.scrollY);
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
 
-  useEffect(() => {
-    observerRef.current = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setVisible((prev) => new Set([...prev, entry.target.id]));
-          }
-        });
-      },
-      { threshold: 0.12 }
-    );
-
-    document.querySelectorAll("[data-animate]").forEach((el) => {
-      observerRef.current?.observe(el);
+    window.addEventListener("scroll", handleScroll, {
+      passive: true,
     });
 
-    return () => observerRef.current?.disconnect();
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
   }, []);
-const handleVentSubmit = async (vent) => {
 
-    const response = await createPost(vent);
-    setIsVentOpen(false);
+  // Close menu on Escape
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") {
+        setIsMenuOpen(false);
+      }
+    };
 
-   
+    document.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, []);
+
+  // Prevent background scrolling when mobile menu is open
+  useEffect(() => {
+    if (!isMenuOpen) return;
+
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [isMenuOpen]);
+
+  const closeMenu = () => {
+    setIsMenuOpen(false);
   };
-  
-    return(
-        <>
-          <nav className={scrollY > 40 ? "scrolled" : ""}>
-                <Link href="/" className="nav-logo">
-                  <Image loading="eager" width={100} height={44} src="/main-logo.png" alt="Just Vent Out" />
+
+  // Open Vent Modal
+  const openVentModal = () => {
+    closeMenu();
+    setIsVentOpen(true);
+  };
+
+  // Create post
+  const handleVentSubmit = async (vent) => {
+    try {
+      setIsLoading(true);
+
+      const response = await createPost(vent);
+
+      toast.success("Your post has been published successfully!");
+
+      setIsVentOpen(false);
+
+      return response;
+    } catch (error) {
+      console.error("Post creation failed:", error);
+
+      toast.error(
+        error.message || "Something went wrong while creating your post."
+      );
+
+      throw error;
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const navLinks = [
+    { label: "Home", href: "/" },
+    { label: "Read", href: "/read" },
+    { label: "About", href: "/about" },
+    { label: "Guidelines", href: "/guidelines" },
+  ];
+
+  return (
+    <>
+      <nav
+        className={`${styles.navbar} ${
+          scrollY > 40 ? styles.scrolled : ""
+        }`}
+      >
+        {/* Logo */}
+        <Link
+          href="/"
+          className={styles.logo}
+          onClick={closeMenu}
+        >
+          <Image
+            loading="eager"
+            width={100}
+            height={44}
+            src="/main-logo.png"
+            alt="Just Vent Out"
+          />
+        </Link>
+
+        {/* Desktop Navigation */}
+        <ul className={styles.desktopLinks}>
+          {navLinks.map((link) => (
+            <li key={link.href}>
+              <Link href={link.href}>{link.label}</Link>
+            </li>
+          ))}
+        </ul>
+
+        {/* Desktop CTA */}
+        <button
+          type="button"
+          className={styles.desktopCta}
+          onClick={openVentModal}
+        >
+          Start Venting
+        </button>
+
+        {/* Mobile Hamburger */}
+        <button
+          type="button"
+          className={`${styles.menuToggle} ${
+            isMenuOpen ? styles.menuActive : ""
+          }`}
+          onClick={() => setIsMenuOpen((prev) => !prev)}
+          aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+          aria-expanded={isMenuOpen}
+          aria-controls="mobile-navigation"
+        >
+          <span />
+          <span />
+          <span />
+        </button>
+
+        {/* Mobile Navigation */}
+        <div
+          id="mobile-navigation"
+          className={`${styles.mobileMenu} ${
+            isMenuOpen ? styles.mobileMenuOpen : ""
+          }`}
+          aria-hidden={!isMenuOpen}
+          inert={!isMenuOpen}
+        >
+          <ul className={styles.mobileLinks}>
+            {navLinks.map((link) => (
+              <li key={link.href}>
+                <Link href={link.href} onClick={closeMenu}>
+                  {link.label}
                 </Link>
-                <ul className="nav-links">
-                  <li><Link href="/">Home</Link></li>
-                  <li><Link href="/read">Read</Link></li>
-                  <li><Link href ="/about">About</Link></li>
-                  <li><Link href="/guidelines">Guidelines</Link></li>
-                  {/* <li>< Link href="#">India</Link></li> */}
-                </ul>
-                
-                <button href="#" className="nav-cta cursor-pointer" onClick={() => setIsVentOpen(true)} >Start Venting</button>
-              </nav>
-        
-         <VentModal
+              </li>
+            ))}
+          </ul>
+
+          <button
+            type="button"
+            className={styles.mobileCta}
+            onClick={openVentModal}
+          >
+            Start Venting
+          </button>
+        </div>
+      </nav>
+
+      {/* Vent Modal */}
+      <VentModal
         isOpen={isVentOpen}
         onClose={() => setIsVentOpen(false)}
         onSubmit={handleVentSubmit}
+        isLoading={isLoading}
       />
-        </>
-    )
-}
+    </>
+  );
+};

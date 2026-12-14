@@ -1,5 +1,5 @@
-export const Post = ({posts,isVisible})=>{
-  console.log(posts) 
+export const Post = ({posts})=>{
+ 
  
   return(
         <>
