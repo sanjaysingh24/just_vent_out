@@ -1,0 +1,38 @@
+.page {
+  min-height: 100vh;
+  padding: 40px max(20px, calc((100% - 860px) / 2));
+  background: #faf7f2;
+  color: #2b2220;
+}
+.page h1, .page h2 {
+  margin: 0;
+  font-family: var(--font-playfair, "Playfair Display", Georgia, serif);
+}
+.page h2 { font-size: 1.3rem; }
+.page button, .page input, .page select, .page textarea {
+  font: inherit;
+  color: inherit;
+  background: #fff;
+  border: 1px solid #d9c5ba;
+  border-radius: 10px;
+  padding: 10px 14px;
+}
+.page button { border-radius: 999px; cursor: pointer; }
+.header, .toolbar, .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.header { justify-content: space-between; align-items: center; margin-bottom: 28px; }
+.header p { margin: 6px 0 0; color: #6b5f5a; }
+.toolbar input { flex: 1; min-width: 200px; }
+.list { list-style: none; padding: 0; display: grid; gap: 14px; }
+.post {
+  padding: 22px;
+  background: #fff;
+  border: 1px solid #ecdfd6;
+  border-radius: 16px;
+  overflow-wrap: anywhere;
+}
+.post small { color: #6b5f5a; }
+.post p { white-space: pre-wrap; line-height: 1.6; }
+.editor { display: grid; gap: 12px; }
+.page .primary { background: #a0443a; border-color: #a0443a; color: #fff; }
+.page .danger { color: #a0261b; }
+.error { color: #a0261b; }
