@@ -9,14 +9,23 @@ import { createPost } from "../../services/post";
 import { toast } from "sonner";
 import styles from "./Header.module.css";
 import { addUser } from "../../services/users";
+import { getLocalStorage,setLocalStorage } from "../../utils/storage";
 
 export const Header = () => {
   const [scrollY, setScrollY] = useState(0);
   const [isVentOpen, setIsVentOpen] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
-
+const [hasSavedIdentity, setHasSavedIdentity] = useState(false);
   // Handle navbar scroll effect
+  useEffect(() => {
+    const name = getLocalStorage("un");
+    const email = getLocalStorage("ue");
+  
+    if (name && email) {
+      setHasSavedIdentity(true);
+    }
+  }, []);
   useEffect(() => {
     const handleScroll = () => setScrollY(window.scrollY);
 
@@ -75,7 +84,9 @@ const handleVentSubmit = async (vent) => {
     } else if (vent.postAs === "name") {
       // Get existing user or create a new one
       const user = await addUser(vent.email, vent.name);
-
+ setLocalStorage("un", user.name);
+      setLocalStorage("ue",user.email)
+      setHasSavedIdentity(true);
       // Create post with user's UUID
       await createPost({
         ...vent,
@@ -192,6 +203,7 @@ const handleVentSubmit = async (vent) => {
         onClose={() => setIsVentOpen(false)}
         onSubmit={handleVentSubmit}
         isLoading={isLoading}
+        hasSavedIdentity={hasSavedIdentity}
       />
     </>
   );
