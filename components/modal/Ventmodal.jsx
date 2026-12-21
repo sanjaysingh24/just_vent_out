@@ -4,6 +4,7 @@ import { useState, useEffect, useRef,useCallback } from "react";
 import styles from "./VentModal.module.css";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
+import { getLocalStorage } from "../../utils/storage";
 import { postSchema } from "../../utils/validations/postvalidation";
 const CLOSE_DURATION = 400;
 const COPY = {
@@ -37,7 +38,7 @@ const COPY = {
   },
 };
 
-export function VentModal({ isOpen, onClose, onSubmit,isLoading }) {
+export function VentModal({ isOpen, onClose, onSubmit,isLoading,hasSavedIdentity }) {
 
   const { register, handleSubmit, watch, setValue, reset,setFocus, formState: { errors }, } = useForm({
     resolver: yupResolver(postSchema)
@@ -70,7 +71,22 @@ export function VentModal({ isOpen, onClose, onSubmit,isLoading }) {
   const postAs = watch("postAs");
 
   const t = COPY[language];
+useEffect(() => {
+  if (!isOpen) return;
 
+  if (hasSavedIdentity) {
+    const name = getLocalStorage("un");
+    const email = getLocalStorage("ue");
+
+    if (name && email) {
+      setValue("postAs", "name");
+      setValue("name", name);
+      setValue("email", email);
+    }
+  } else {
+    setValue("postAs", "anonymous");
+  }
+}, [isOpen, hasSavedIdentity, setValue]);
   useEffect(() => {
     if (!isOpen) return;
 
@@ -112,7 +128,6 @@ export function VentModal({ isOpen, onClose, onSubmit,isLoading }) {
     
     onSubmit?.(data);
 
-    reset();
   };
 
   return (
@@ -220,13 +235,15 @@ export function VentModal({ isOpen, onClose, onSubmit,isLoading }) {
                 {t.anonymous}
               </button>
               <button
-                type="button"
-                className={`${styles.identityCard} ${postAs === "name" ? styles.identityCardActive : ""}`}
-                onClick={() => setValue("postAs", "name")}
-              >
-                <span className={styles.identityDot} aria-hidden="true" />
-                {t.withName}
-              </button>
+  type="button"
+  className={`${styles.identityCard} ${
+    postAs === "name" ? styles.identityCardActive : ""
+  }`}
+  onClick={() => setValue("postAs", "name")}
+>
+  <span className={styles.identityDot} aria-hidden="true" />
+  {t.withName}
+</button>
             </div>
 
             {postAs === "name" && (

@@ -13,14 +13,23 @@ import { VentModal } from "./modal/Ventmodal";
 import {createPost} from "../services/post"
 import {addUser} from "../services/users"
 import Link from "next/link";
+import {setLocalStorage,getLocalStorage} from "../utils/storage"
 
 export default function Hero() {
 const[isLoading,setIsLoading]=useState(false)
   const [scrollY, setScrollY] = useState(0);
   const [visible, setVisible] = useState(new Set());
+  const [hasSavedIdentity, setHasSavedIdentity] = useState(false);
    const [isVentOpen, setIsVentOpen] = useState(false);
   const observerRef = useRef(null);
+useEffect(() => {
+  const name = getLocalStorage("un");
+  const email = getLocalStorage("ue");
 
+  if (name && email) {
+    setHasSavedIdentity(true);
+  }
+}, []);
   useEffect(() => {
     const handleScroll = () => setScrollY(window.scrollY);
     
@@ -66,8 +75,10 @@ const handleVentSubmit = async (vent) => {
     } else if (vent.postAs === "name") {
       // Get existing user or create a new one
       const user = await addUser(vent.email, vent.name);
-
+      setLocalStorage("un", user.name);
+      setLocalStorage("ue",user.email) // Store user in local storage
       // Create post with user's UUID
+      setHasSavedIdentity(true);
       await createPost({
         ...vent,
         user_id: user.id,
@@ -212,6 +223,7 @@ const handleVentSubmit = async (vent) => {
         isOpen={isVentOpen}
         onClose={() => setIsVentOpen(false)}
         onSubmit={handleVentSubmit}
+         hasSavedIdentity={hasSavedIdentity}
       />
     </>
   );
