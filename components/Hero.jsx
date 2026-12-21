@@ -2,7 +2,7 @@
 
 import { useState, useRef, useEffect } from "react";
 import { useSelector } from "react-redux";
-import { Header } from "./HomePage/Header";
+
 import { Footer } from "./HomePage/Footer";
 import { Cta } from "./HomePage/Cta";
 import {toast} from "sonner"
@@ -105,7 +105,7 @@ const handleVentSubmit = async (vent) => {
 
 
       {/* NAV */}
-      <Header></Header>
+
 
       {/* HERO */}
        

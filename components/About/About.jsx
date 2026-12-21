@@ -4,7 +4,6 @@
 import { useState, useRef, useEffect } from "react";
 import styles from "./about.module.css";
 
-import { Header } from "../HomePage/Header";
 
 export default function AboutPage() {
   const [visible, setVisible] = useState(new Set());
@@ -36,7 +35,7 @@ export default function AboutPage() {
 
   return (
     <div className={styles.page}>
-      <Header />
+    
 
       {/* Ambient background */}
       <div className={styles.blobLeft} aria-hidden="true" />

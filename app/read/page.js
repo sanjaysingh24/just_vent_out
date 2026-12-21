@@ -80,7 +80,7 @@ useEffect(() => {
       setError(null);
 
       const data = await getPosts();
-
+      console.log(data);
       setPosts(data || []);
     } catch (error) {
       console.error("Failed to retrieve posts:", error);

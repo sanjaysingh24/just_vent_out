@@ -3,7 +3,6 @@
 import { useState, useRef, useEffect } from "react";
 import styles from "./Guidelines.module.css";
 
-import { Header } from "../HomePage/Header";
 
 const notFor = [
   "Hate speech or harassment",
@@ -43,8 +42,7 @@ export default function GuidelinesPage() {
   return (
     <div className={styles.page}>
       {/* ---------- Nav ---------- */}
-      <Header />
-
+    
       {/* ---------- Ambient background ---------- */}
       <div className={styles.blobLeft} aria-hidden="true" />
       <div className={styles.blobRight} aria-hidden="true" />
