@@ -9,24 +9,31 @@
   z-index: 100;
   animation: fadeIn 0.18s ease;
 }
-/* .modal textarea {
+
+.textarea {
   display: block;
   width: 100%;
-  min-height: 120px;
-  position: relative;
-  z-index: 10;
+  min-height: 160px;
 
-  pointer-events: auto;
+  position: relative;
+  z-index: 999;
+
+  pointer-events: auto !important;
+  touch-action: manipulation;
+
+  font-size: 16px;
   -webkit-user-select: text;
   user-select: text;
   -webkit-appearance: none;
   appearance: none;
+}
 
-  font-size: 16px;
-  line-height: 1.5;
-  touch-action: auto;
-  resize: vertical;
-} */
+.modal {
+  position: relative;
+  isolation: isolate;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
 .modal {
   width: 100%;
   max-width: 560px;
@@ -124,7 +131,7 @@
 }
 
 /* ===== Textarea ===== */
-/* .textarea {
+.textarea {
   width: 100%;
   min-height: 160px;
   resize: vertical;
@@ -137,48 +144,8 @@
   font-family: inherit;
   background-color: #ffffff;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
-} */
-.textarea {
-  display: block;
-  box-sizing: border-box;
-
-  width: 100%;
-  min-height: 160px;
-
-  resize: vertical;
-
-  border: 1px solid #e8d6c9;
-  border-radius: 14px;
-
-  padding: 16px 18px;
-
-  font-size: 16px;
-  line-height: 1.6;
-  font-family: inherit;
-
-  color: #2a211d;
-  background-color: #ffffff;
-
-  outline: none;
-
-  position: relative;
-  z-index: 2;
-
-  pointer-events: auto;
-  -webkit-user-select: text;
-  user-select: text;
-  -webkit-appearance: none;
-  appearance: none;
-
-  touch-action: auto;
-
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
-.textarea:focus {
-  border-color: #c58c68;
-  box-shadow: 0 0 0 3px rgba(197, 140, 104, 0.12);
-}
 .textarea:focus {
   outline: none;
   border-color: #c98c6a;
