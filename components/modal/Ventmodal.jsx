@@ -87,25 +87,25 @@ useEffect(() => {
     setValue("postAs", "anonymous");
   }
 }, [isOpen, hasSavedIdentity, setValue]);
-  useEffect(() => {
-    if (!isOpen) return;
+  // useEffect(() => {
+  //   if (!isOpen) return;
 
-    const handleKey = (e) => {
-      if (e.key === "Escape") requestClose(); // CHANGED: was onClose?.()
-    };
-    document.addEventListener("keydown", handleKey);
-    document.body.style.overflow = "hidden";
+  //   const handleKey = (e) => {
+  //     if (e.key === "Escape") requestClose(); // CHANGED: was onClose?.()
+  //   };
+  //   document.addEventListener("keydown", handleKey);
+  //   document.body.style.overflow = "hidden";
 
-      const focusTimer = setTimeout(() => {
-    setFocus("title");
-  }, 50);
+  //     const focusTimer = setTimeout(() => {
+  //   setFocus("title");
+  // }, 50);
 
-    return () => {
-      document.removeEventListener("keydown", handleKey);
-      document.body.style.overflow = "";
-      clearTimeout(focusTimer);
-    };
-  }, [isOpen, requestClose, setFocus]); // CHANGED: onClose -> requestClose
+  //   return () => {
+  //     document.removeEventListener("keydown", handleKey);
+  //     document.body.style.overflow = "";
+  //     clearTimeout(focusTimer);
+  //   };
+  // }, [isOpen, requestClose, setFocus]); // CHANGED: onClose -> requestClose
 
   // ADDED: clear the close timer on unmount
   useEffect(() => {
