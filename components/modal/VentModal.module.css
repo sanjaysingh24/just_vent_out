@@ -1,43 +1,126 @@
+
+/* =========================================
+   OVERLAY & MODAL
+========================================= */
+
 .overlay {
   position: fixed;
   inset: 0;
   background-color: rgba(42, 33, 29, 0.45);
+
   display: flex;
   align-items: center;
   justify-content: center;
+
   padding: 20px;
-  z-index: 100;
-  animation: fadeIn 0.18s ease;
+  z-index: 9999;
+
+  animation: overlayFadeIn 0.6s ease-out both;
+
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
+
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+
+  -webkit-tap-highlight-color: transparent;
 }
 
 .modal {
+  position: relative;
+  z-index: 1;
+
   width: 100%;
   max-width: 560px;
   max-height: 90vh;
+  max-height: 90dvh;
+
   overflow-y: auto;
+  overflow-x: hidden;
+
   background-color: #fffaf5;
   border: 1px solid #e8d6c9;
   border-radius: 20px;
+
   padding: clamp(24px, 4vw, 32px);
+
   box-shadow: 0 20px 50px rgba(42, 33, 29, 0.18);
 
-    scrollbar-width: none;
+  scrollbar-width: none;
   -ms-overflow-style: none;
+
+  margin-top: 90px;
+
+  animation: modalIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+
+  box-sizing: border-box;
 }
+
 .modal::-webkit-scrollbar {
   display: none;
 }
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
 @keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
 }
 
 @keyframes slideUp {
-  from { opacity: 0; transform: translateY(16px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-/* ===== Header ===== */
+@keyframes overlayFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* Safari-friendly modal entrance */
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    -webkit-transform: translate3d(0, 16px, 0);
+    transform: translate3d(0, 16px, 0);
+  }
+
+  to {
+    opacity: 1;
+    -webkit-transform: translate3d(0, 0, 0);
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
 .header {
   display: flex;
   align-items: flex-start;
@@ -62,28 +145,42 @@
 
 .closeBtn {
   flex-shrink: 0;
+
   display: flex;
   align-items: center;
   justify-content: center;
+
   width: 32px;
   height: 32px;
+
   border: none;
   border-radius: 50%;
+
   background-color: #f1ddd3;
   color: #9c3b2a;
+
   cursor: pointer;
+
   transition: background-color 0.15s ease;
+
+  -webkit-appearance: none;
+  appearance: none;
 }
 
 .closeBtn:hover {
   background-color: #e5c3b0;
 }
 
-/* ===== Language toggle ===== */
+/* =========================================
+   LANGUAGE TOGGLE
+========================================= */
+
 .langToggle {
   display: inline-flex;
+
   background-color: #f4e9df;
   border-radius: 999px;
+
   padding: 4px;
   margin-bottom: 16px;
   gap: 4px;
@@ -92,13 +189,24 @@
 .langBtn {
   border: none;
   background: transparent;
+
   padding: 7px 18px;
+
   border-radius: 999px;
+
   font-size: 13px;
   font-weight: 500;
+
   color: #5a4b43;
+
   cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease;
+
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+
+  -webkit-appearance: none;
+  appearance: none;
 }
 
 .langBtnActive {
@@ -106,31 +214,140 @@
   color: #fbf3ec;
 }
 
-/* ===== Textarea ===== */
+/* =========================================
+   TITLE FIELD
+========================================= */
+
+.titleFields {
+  margin-bottom: 12px;
+  margin-top: 12px;
+}
+
+/* =========================================
+   INPUT FIELDS - SAFARI COMPATIBLE
+========================================= */
+
+.input {
+  display: block;
+
+  width: 100%;
+  min-height: 44px;
+
+  box-sizing: border-box;
+
+  border: 1px solid #e8d6c9;
+  border-radius: 10px;
+
+  padding: 11px 14px;
+
+  font-size: 16px;
+  line-height: normal;
+
+  color: #2a211d;
+  background-color: #ffffff;
+
+  font-family: inherit;
+
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+
+  -webkit-appearance: none;
+  appearance: none;
+
+  -webkit-text-fill-color: #2a211d;
+  -webkit-tap-highlight-color: transparent;
+
+  user-select: text;
+  -webkit-user-select: text;
+
+  pointer-events: auto;
+
+  position: relative;
+  z-index: 2;
+}
+
+.input:focus {
+  outline: none;
+
+  border-color: #c98c6a;
+
+  box-shadow: 0 0 0 3px rgba(201, 140, 106, 0.18);
+}
+
+.input::placeholder {
+  color: #a99a90;
+  opacity: 1;
+  -webkit-text-fill-color: #a99a90;
+}
+
+/* =========================================
+   TEXTAREA
+========================================= */
+
 .textarea {
+  display: block;
+
   width: 100%;
   min-height: 160px;
+
+  box-sizing: border-box;
+
   resize: vertical;
+
   border: 1px solid #e8d6c9;
   border-radius: 14px;
+
   padding: 16px 18px;
-  font-size: 15px;
+
+  font-size: 16px;
   line-height: 1.6;
+
   color: #2a211d;
+
   font-family: inherit;
+
   background-color: #ffffff;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+
+  -webkit-appearance: none;
+  appearance: none;
+
+  -webkit-text-fill-color: #2a211d;
+  -webkit-tap-highlight-color: transparent;
+
+  user-select: text;
+  -webkit-user-select: text;
+
+  pointer-events: auto;
+
+  position: relative;
+  z-index: 2;
+
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .textarea:focus {
   outline: none;
+
   border-color: #c98c6a;
+
   box-shadow: 0 0 0 3px rgba(201, 140, 106, 0.18);
 }
 
 .textarea::placeholder {
   color: #a99a90;
+  opacity: 1;
+  -webkit-text-fill-color: #a99a90;
 }
+
+/* =========================================
+   CHARACTER COUNT
+========================================= */
 
 .charCount {
   text-align: right;
@@ -139,7 +356,10 @@
   margin-top: 6px;
 }
 
-/* ===== Post as ===== */
+/* =========================================
+   POST AS
+========================================= */
+
 .identitySection {
   margin-top: 22px;
 }
@@ -161,14 +381,26 @@
   display: flex;
   align-items: center;
   gap: 10px;
+
   border: 1px solid #e8d6c9;
+
   background-color: #ffffff;
+
   border-radius: 12px;
+
   padding: 12px 14px;
+
   font-size: 14px;
   color: #3d3330;
+
   cursor: pointer;
-  transition: border-color 0.15s ease, background-color 0.15s ease;
+
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease;
+
+  -webkit-appearance: none;
+  appearance: none;
 }
 
 .identityCard:hover {
@@ -177,17 +409,24 @@
 
 .identityCardActive {
   border-color: #9c3b2a;
+
   background-color: #fbf0ea;
+
   color: #2a211d;
+
   font-weight: 500;
 }
 
 .identityDot {
   flex-shrink: 0;
+
   width: 14px;
   height: 14px;
+
   border-radius: 50%;
+
   border: 1.5px solid #d9a98d;
+
   position: relative;
 }
 
@@ -197,11 +436,18 @@
 
 .identityCardActive .identityDot::after {
   content: "";
+
   position: absolute;
   inset: 2.5px;
+
   border-radius: 50%;
+
   background-color: #9c3b2a;
 }
+
+/* =========================================
+   IDENTITY FIELDS
+========================================= */
 
 .identityFields {
   display: grid;
@@ -209,42 +455,21 @@
   gap: 10px;
   margin-top: 12px;
 }
-.titleFields {
-margin-bottom:12px;
 
-  
-  margin-top: 12px;
-}
+/* =========================================
+   ERROR
+========================================= */
 
-.input {
-  border: 1px solid #e8d6c9;
-  border-radius: 10px;
-  padding: 11px 14px;
-  font-size: 14px;
-  color: #2a211d;
-  background-color: #ffffff;
-  font-family: inherit;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
-}
-
-.input:focus {
-  outline: none;
-  border-color: #c98c6a;
-  box-shadow: 0 0 0 3px rgba(201, 140, 106, 0.18);
-}
-
-.input::placeholder {
-  color: #a99a90;
-}
-
-/* ===== Error ===== */
 .errorText {
   margin: 14px 0 0;
   font-size: 13px;
   color: #a13f2f;
 }
 
-/* ===== Actions ===== */
+/* =========================================
+   ACTION BUTTONS
+========================================= */
+
 .actions {
   display: flex;
   justify-content: flex-end;
@@ -254,14 +479,24 @@ margin-bottom:12px;
 
 .cancelBtn {
   border: 1px solid #d9a98d;
+
   background-color: transparent;
+
   color: #9c3b2a;
+
   padding: 11px 22px;
+
   border-radius: 999px;
+
   font-size: 14px;
   font-weight: 500;
+
   cursor: pointer;
+
   transition: background-color 0.15s ease;
+
+  -webkit-appearance: none;
+  appearance: none;
 }
 
 .cancelBtn:hover {
@@ -269,28 +504,132 @@ margin-bottom:12px;
 }
 
 .submitBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 10px;
+
   border: none;
+
   background-color: #9c3b2a;
+
   color: #fbf3ec;
+
   padding: 11px 26px;
+
   border-radius: 999px;
+
   font-size: 14px;
   font-weight: 500;
+
   cursor: pointer;
+
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
-  transition: background-color 0.15s ease;
+
+  transition:
+    background-color 0.15s ease,
+    opacity 0.15s ease;
+
+  -webkit-appearance: none;
+  appearance: none;
 }
 
 .submitBtn:hover {
   background-color: #853120;
 }
 
-/* ===== Responsive ===== */
+.submitBtn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   LOADING SPINNER
+========================================= */
+
+.spinner {
+  width: 16px;
+  height: 16px;
+
+  border: 2px solid rgba(255, 255, 255, 0.35);
+
+  border-top-color: #fff;
+
+  border-radius: 50%;
+
+  animation: spin 0.7s linear infinite;
+
+  -webkit-animation: spin 0.7s linear infinite;
+
+  flex-shrink: 0;
+}
+
+@keyframes spin {
+  to {
+    -webkit-transform: rotate(360deg);
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================================
+   CLOSING ANIMATION
+========================================= */
+
+.overlayClosing {
+  animation: overlayFadeOut 0.4s ease-in both;
+
+  pointer-events: none;
+
+  -webkit-animation: overlayFadeOut 0.4s ease-in both;
+}
+
+.modalClosing {
+  animation: modalOut 0.4s cubic-bezier(0.55, 0, 1, 0.45) both;
+
+  -webkit-animation: modalOut 0.4s cubic-bezier(0.55, 0, 1, 0.45) both;
+
+  pointer-events: none;
+}
+
+@keyframes overlayFadeOut {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes modalOut {
+  from {
+    opacity: 1;
+    -webkit-transform: scale(1);
+    transform: scale(1);
+  }
+
+  to {
+    opacity: 0;
+    -webkit-transform: scale(0);
+    transform: scale(0);
+  }
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
 @media (max-width: 480px) {
   .modal {
-    margin-top:90px;
+    margin-top: 90px;
+
     border-radius: 16px;
+
     padding: 20px;
+
+    max-height: calc(100vh - 40px);
+    max-height: calc(100dvh - 40px);
   }
 
   .title {
@@ -313,98 +652,49 @@ margin-bottom:12px;
   }
 }
 
-.overlay {
-  animation: overlayFadeIn 0.6s ease-out both;
-}
-
-.modal {
-   margin-top:90px;
-  animation: modalIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
-}
-
-@keyframes overlayFadeIn {
-  from { opacity: 0; }
-  to   { opacity: 1; }
-}
-
-@keyframes modalIn {
-  from {
-    opacity: 0;
-    transform: scale(0);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .overlay,
-  .modal {
-    animation: none;
-  }
-}
-
-
-
-.overlayClosing {
-  animation: overlayFadeOut 0.4s ease-in both;
-  pointer-events: none;
-}
-
-.modalClosing {
-  animation: modalOut 0.4s cubic-bezier(0.55, 0, 1, 0.45) both;
-}
-
-@keyframes overlayFadeOut {
-  from { opacity: 1; }
-  to   { opacity: 0; }
-}
-
-@keyframes modalOut {
-  from {
-    opacity: 1;
-    transform: scale(1);
-  }
-  to {
-    opacity: 0;
-    transform: scale(0);
-  }
-}
+/* =========================================
+   REDUCED MOTION
+========================================= */
 
 @media (prefers-reduced-motion: reduce) {
   .overlay,
   .modal,
   .overlayClosing,
   .modalClosing {
+    -webkit-animation: none;
     animation: none;
   }
 }
 
-.submitBtn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  transition: all 0.2s ease;
+/* =========================================
+   SAFARI SPECIFIC INTERACTION FIXES
+========================================= */
+
+.overlay,
+.modal,
+.modal * {
+  -webkit-tap-highlight-color: transparent;
 }
 
-.submitBtn:disabled {
-  opacity: 0.7;
-  cursor: not-allowed;
+.modal input,
+.modal textarea,
+.modal button {
+  pointer-events: auto;
 }
 
-.spinner {
-  width: 16px;
-  height: 16px;
-  border: 2px solid rgba(255, 255, 255, 0.35);
-  border-top-color: #fff;
-  border-radius: 50%;
-  animation: spin 0.7s linear infinite;
+.modal input,
+.modal textarea {
+  -webkit-user-select: text;
+  user-select: text;
 }
 
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
+/* iOS Safari viewport and scrolling */
+@supports (-webkit-touch-callout: none) {
+  .overlay {
+    -webkit-transform: translateZ(0);
+  }
+
+  .modal {
+    -webkit-overflow-scrolling: touch;
   }
 }
