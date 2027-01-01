@@ -163,7 +163,7 @@ const handleVentSubmit = async (vent) => {
             Here, emotions are not edited before they're shared. Whether it's grief, joy, confusion,
             or something without a name yet — this community holds it.
           </p>
-          <div className="about-stats">
+          {/* <div className="about-stats">
             <div>
               <div className="stat-num">12K+</div>
               <div className="stat-label">Stories shared</div>
@@ -176,7 +176,7 @@ const handleVentSubmit = async (vent) => {
               <div className="stat-num">40+</div>
               <div className="stat-label">Topics covered</div>
             </div>
-          </div>
+          </div> */}
         </div>
         <div className="about-visual">
           <div className="about-ring">

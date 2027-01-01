@@ -7,7 +7,7 @@ export const Post = ({ posts }) => {
       <div id="posts-header" data-animate className="fade-up in-view">
         <p className="section-label">From the community</p>
         <h2 className="section-title">
-          Words that feel like yours
+          A place where your words belong
         </h2>
       </div>
 

@@ -109,7 +109,7 @@ const handleVentSubmit = async (vent) => {
     { label: "Home", href: "/" },
     { label: "Read", href: "/read" },
     { label: "About", href: "/about" },
-    { label: "Guidelines", href: "/guidelines" },
+    { label: "Blog", href: "/blog" },
   ];
 
   return (
